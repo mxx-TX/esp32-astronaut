@@ -1,0 +1,48 @@
+menu "ESP-VoCat voice assistant"
+    choice APP_PROV_TRANSPORT
+        prompt "Provisioning transport"
+        default APP_PROV_TRANSPORT_BLE
+        help
+            Use the official network_provisioning transport.
+            SoftAP creates a temporary provisioning hotspot on the device.
+            BLE uses Security 0 GATT provisioning matching the doorbell project.
+
+        config APP_PROV_TRANSPORT_SOFTAP
+            bool "SoftAP hotspot + HTTP provisioning (simple)"
+
+        config APP_PROV_TRANSPORT_BLE
+            bool "BLE GATT provisioning"
+    endchoice
+
+    config SRV_AI_DEFAULT_WS_URL
+        string "Development WebSocket endpoint"
+        default ""
+        help
+            Optional machine-local development fallback. Use wss://.
+
+    config SRV_AI_OTA_URL
+        string "Xiaozhi OTA/activation endpoint"
+        default "https://api.tenclass.net/xiaozhi/ota/"
+        help
+            Xiaozhi-compatible OTA endpoint used to obtain the activation
+            code and the WebSocket endpoint/token. Firmware updates returned
+            by this endpoint are intentionally ignored by this project.
+
+    config SRV_AI_DEFAULT_TOKEN
+        string "Development access token"
+        default ""
+        help
+            Optional development token used with the endpoint above.
+            Do not put production secrets in sdkconfig.defaults or Git.
+
+    config SRV_AI_ALLOW_INSECURE_WS
+        bool "Allow plain ws:// endpoints in development builds"
+        default n
+
+    config SRV_OTA_VERSION_URL
+        string "Firmware version manifest URL"
+        default ""
+        help
+            Optional JSON manifest for the project firmware OTA service.
+            Leave empty to disable automatic firmware version checks.
+endmenu

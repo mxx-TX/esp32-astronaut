@@ -1,3 +1,61 @@
-idf_component_register(SRCS "main.c"
-                    INCLUDE_DIRS "."
-                    REQUIRES bsp os svc app drv)
+file(GLOB_RECURSE UI_GENERATED_SRCS "ui/generated/*.c")
+
+idf_component_register(
+    SRCS
+        "main.c"
+        "app/app.c"
+        "app/state_machine.c"
+        "app/audio_session.c"
+        "app/system_policy.c"
+        "srv/event/event.c"
+        "srv/network/wifi.c"
+        "srv/http/http.c"
+        "srv/ota/ota.c"
+        "srv/storage/storage.c"
+        "srv/time/time.c"
+        "srv/power/power.c"
+        "srv/audio/audio.c"
+        "srv/ai/ai.c"
+        "srv/ai/identity.c"
+        "srv/ai/activation.c"
+        "ui/ui.c"
+        "ui/indicator.c"
+        "ui/fonts/ui_font_ai_zh_16.c"
+        "ui/lvgl_port/display.c"
+        "bsp/board.c"
+        "bsp/lcd.c"
+        "bsp/touch.c"
+        "bsp/audio.c"
+        "bsp/sdcard.c"
+        ${UI_GENERATED_SRCS}
+    INCLUDE_DIRS
+        "."
+        "ui/generated"
+    REQUIRES
+        esp_driver_spi
+        esp_driver_i2c
+        esp_driver_i2s
+        esp_driver_gpio
+        esp_driver_ledc
+        esp_driver_sdmmc
+        esp_event
+        esp_timer
+        esp_lcd
+        fatfs
+        esp_lcd_st77916
+        esp_lcd_touch
+        esp_lcd_touch_cst816s
+        esp_lvgl_port
+        lvgl__lvgl
+        esp_wifi
+        esp_netif
+        esp_http_client
+        esp_https_ota
+        esp_psram
+        esp_app_format
+        esp_partition
+        spi_flash
+        app_update
+        bootloader_support
+        nvs_flash
+)
